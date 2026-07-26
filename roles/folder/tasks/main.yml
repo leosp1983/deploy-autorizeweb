@@ -1,0 +1,6 @@
+- file: 
+    path: "{{ temp_dir }}"
+    state: directory
+    owner: jboss
+    group: jboss
+    mode: '0755'

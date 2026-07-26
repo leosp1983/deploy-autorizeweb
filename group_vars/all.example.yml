@@ -1,0 +1,8 @@
+# Exemplo de group_vars/all — o arquivo original do projeto ficava em texto
+# puro, sem nenhuma criptografia. Nunca faça isso: crie o group_vars/all
+# real localmente e criptografe com ansible-vault antes de usar.
+
+temp_dir: "/tmp/deployments"
+backup_dir: "/opt/backup"
+jboss_dir: "/opt/jboss/standalone/deployments"
+jenkins_pw: "trocar-esta-senha"

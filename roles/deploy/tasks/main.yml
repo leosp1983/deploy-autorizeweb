@@ -1,0 +1,22 @@
+- systemd:
+    name: jboss.service
+    state: stopped
+
+- file:
+    path: "{{ jboss_dir }}"
+    state: absent
+
+- copy: 
+    src: "{{ temp_dir }}"
+    dest: /opt/jboss/standalone/
+    owner: jboss
+    group: jboss
+    remote_src: yes
+
+- file: 
+    path: "{{ temp_dir }}"
+    state: absent 
+
+- systemd:
+    name: jboss.service
+    state: started

@@ -1,0 +1,10 @@
+- wait_for: 
+    port: 8080
+    delay: 60 
+
+- uri: 
+    url: http://{{ansible_fqdn}}:8080/exampleonline/monitoramento/conexoes
+    method: GET
+  register: result
+
+- debug: var=result.status

@@ -1,0 +1,22 @@
+- get_url:
+    url: "{{ url_artefatos }}"
+    #username: svc_jenkins
+    #password: "{{ jenkins_pw }}"
+    dest: "{{ temp_dir }}"
+    #force_basic_auth: yes
+    force: yes
+    validate_certs: no
+
+- shell: "ls {{ temp_dir }}/*tgz"
+  register: artefato
+
+- debug: var=artefato 
+
+- unarchive: 
+    src: "{{ artefato.stdout }}"
+    dest: "{{ temp_dir }}"
+    remote_src: yes
+
+- file: 
+    path: "{{ artefato.stdout }}"
+    state: absent

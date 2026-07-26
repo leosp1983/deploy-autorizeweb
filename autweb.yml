@@ -1,0 +1,24 @@
+---
+- hosts: "{{ ambiente }}" 
+  gather_facts: yes
+  environment:
+    no_proxy: example.local
+  serial: 1
+
+  tasks: 
+
+  - name: Criando a estrutura para o deploy
+    include_role:
+      name: folder
+
+  - name: Realizando o download dos artefatos
+    include_role:
+      name: download
+
+  - name: Realizando o deploy dos artefatos
+    include_role:
+      name: deploy
+
+  - name: Validando os serviços 
+    include_role:
+      name: status
